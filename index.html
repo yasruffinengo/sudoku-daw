@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku Master</title>
+</head>
+<body>
+    <main>
+        <section id="login-screen" aria-labelledby="login-title">
+            <h1 id="login-title">Sudoku Master</h1>
+            <p>Ingresa tu nombre de jugador para comenzar.</p>
+            <label for="login-name">Nombre de jugador</label>
+            <input type="text" id="login-name" name="login-name" autocomplete="off" minlength="3" required>
+            <button type="button" id="btn-login">Continuar</button>
+        </section>
+
+        <section id="main-menu-screen" aria-labelledby="menu-title" hidden>
+            <h2 id="menu-title">Menú principal</h2>
+            <p id="menu-greeting">Bienvenido, jugador</p>
+            <h3>Elegí la dificultad</h3>
+            <button type="button" id="btn-play-easy">Fácil</button>
+            <button type="button" id="btn-play-medium">Medio</button>
+            <button type="button" id="btn-play-hard">Difícil</button>
+        </section>
+
+        <section id="game-screen" aria-labelledby="game-title" hidden>
+            <h2 id="game-title">Partida de Sudoku</h2>
+            <div id="game-info">
+                <p>Jugador: <span id="game-player-name"></span></p>
+                <p>Dificultad: <span id="game-difficulty-label"></span></p>
+                <p>Tiempo: <span id="timer-display">00:00</span></p>
+                <p>Vidas: <span id="lives-display"></span></p>
+            </div>
+
+            <div id="sudoku-board" aria-label="Tablero de Sudoku"></div>
+
+            <div id="keyboard-panel" aria-label="Números para jugar">
+                <button type="button" class="key-num" data-num="1">1</button>
+                <button type="button" class="key-num" data-num="2">2</button>
+                <button type="button" class="key-num" data-num="3">3</button>
+                <button type="button" class="key-num" data-num="4">4</button>
+                <button type="button" class="key-num" data-num="5">5</button>
+                <button type="button" class="key-num" data-num="6">6</button>
+                <button type="button" class="key-num" data-num="7">7</button>
+                <button type="button" class="key-num" data-num="8">8</button>
+                <button type="button" class="key-num" data-num="9">9</button>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
