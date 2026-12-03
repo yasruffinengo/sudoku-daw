@@ -95,3 +95,112 @@ main {
         font-size: 1.75rem;
     }
 }
+
+#main-menu-screen,
+#game-screen {
+    width: min(100%, 680px);
+    margin: 0 auto;
+    padding: 24px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px #1831531a;
+}
+
+#main-menu-screen h2,
+#game-screen h2 {
+    margin-top: 0;
+}
+
+#main-menu-screen button {
+    min-height: 44px;
+    margin: 4px 8px 4px 0;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: #175bb5;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+#game-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+}
+
+#sudoku-board {
+    width: min(100%, 540px);
+    aspect-ratio: 1;
+    margin: 12px auto 20px;
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-rows: repeat(9, minmax(0, 1fr));
+    border: 2px solid #183153;
+}
+
+.sudoku-cell {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-right: 1px solid #b8c3d0;
+    border-bottom: 1px solid #b8c3d0;
+    border-radius: 0;
+    background: #fff;
+    color: #183153;
+    text-align: center;
+    font: 600 clamp(1rem, 4vw, 1.5rem) Arial, Helvetica, sans-serif;
+}
+
+.sudoku-cell.clue {
+    background: #e8eef5;
+    color: #183153;
+}
+
+.sudoku-cell:not(.clue):focus {
+    position: relative;
+    outline: 2px solid #175bb5;
+    outline-offset: -2px;
+    background: #f2f8ff;
+}
+
+.sudoku-cell.block-right {
+    border-right: 2px solid #183153;
+}
+
+.sudoku-cell.block-bottom {
+    border-bottom: 2px solid #183153;
+}
+
+#keyboard-panel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+#keyboard-panel button {
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid #8192a8;
+    border-radius: 6px;
+    background: #fff;
+    color: #183153;
+    font: inherit;
+    cursor: pointer;
+}
+
+#keyboard-panel button:hover,
+#main-menu-screen button:hover {
+    background: #dceafc;
+    color: #183153;
+}
+
+@media (max-width: 480px) {
+    #main-menu-screen,
+    #game-screen {
+        padding: 16px;
+    }
+}
