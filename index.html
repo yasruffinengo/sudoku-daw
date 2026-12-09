@@ -34,6 +34,7 @@
                 <p>Vidas: <span id="lives-display">5</span></p>
                 <p>Puntos: <span id="score-display">0</span></p>
             </div>
+            <div id="game-actions"><button type="button" id="btn-pause">Pausar</button><button type="button" id="btn-restart">Reiniciar</button><button type="button" id="btn-abandon">Abandonar</button></div>
             <div id="sudoku-board" aria-label="Tablero de Sudoku"></div>
             <div id="keyboard-panel" aria-label="Números para jugar">
                 <button type="button" class="key-num" data-num="1">1</button>
@@ -46,6 +47,8 @@
                 <button type="button" class="key-num" data-num="8">8</button>
                 <button type="button" class="key-num" data-num="9">9</button>
                 <button type="button" id="key-eraser">Borrar</button>
+                <button type="button" id="btn-notes" aria-pressed="false">Lápiz</button>
+                <button type="button" id="btn-undo" disabled>Deshacer</button>
             </div>
         </section>
     </main>
@@ -58,6 +61,21 @@
         </div>
     </div>
 
+    <div id="pause-dialog" class="dialog-backdrop" hidden>
+        <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+            <h2 id="pause-title">Partida pausada</h2>
+            <button type="button" id="btn-resume">Reanudar</button>
+            <button type="button" id="btn-abandon-paused">Abandonar</button>
+        </div>
+    </div>
+    <div id="confirm-dialog" class="dialog-backdrop" hidden>
+        <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+            <h2 id="confirm-title"></h2>
+            <p id="confirm-message"></p>
+            <button type="button" id="btn-confirm-ok">Confirmar</button>
+            <button type="button" id="btn-confirm-cancel">Cancelar</button>
+        </div>
+    </div>
     <script src="js/generator.js" defer></script>
     <script src="js/state.js" defer></script>
     <script src="js/ui.js" defer></script>

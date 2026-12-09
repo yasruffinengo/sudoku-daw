@@ -224,3 +224,16 @@ body[data-level="hard"] { background: #fbe6e8; }
     min-height: 44px; padding: 10px 16px; border: 0; border-radius: 6px;
     background: #175bb5; color: white; font: inherit; cursor: pointer;
 }
+#game-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+#game-actions button { min-height: 44px; padding: 8px 14px; border: 0; border-radius: 6px; background: #175bb5; color: white; font: inherit; cursor: pointer; }
+#btn-abandon { background: #9d2940 !important; }
+.cell-slot { position: relative; min-width: 0; min-height: 0; border-right: 1px solid #b8c3d0; border-bottom: 1px solid #b8c3d0; }
+.cell-slot.block-right { border-right: 2px solid #183153; }
+.cell-slot.block-bottom { border-bottom: 2px solid #183153; }
+.cell-slot .sudoku-cell { border: 0; }
+.notes-grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); pointer-events: none; color: #315a82; font-size: clamp(0.55rem, 1.5vw, 0.8rem); text-align: center; }
+.notes-grid span { display: flex; align-items: center; justify-content: center; }
+#btn-notes[aria-pressed="true"] { background: #e8a83c; color: #183153; }
+button:disabled { opacity: 0.5; cursor: not-allowed !important; }
+body.paused #sudoku-board { filter: blur(12px); pointer-events: none; }
+.key-num.completed { background: #d3efda !important; color: #175b34 !important; }
