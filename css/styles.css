@@ -204,3 +204,23 @@ main {
         padding: 16px;
     }
 }
+
+body[data-level="easy"] { background: #e4f3e9; }
+body[data-level="medium"] { background: #fff2d8; }
+body[data-level="hard"] { background: #fbe6e8; }
+.sudoku-cell.error { background: #f9d9db; color: #a51424; }
+#game-info p { margin: 4px 0; }
+.dialog-backdrop {
+    position: fixed; inset: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px; background: #142b46b8;
+}
+.dialog-card {
+    width: min(100%, 420px); padding: 28px; border-radius: 12px;
+    background: white; box-shadow: 0 10px 30px #142b4633;
+}
+.dialog-card h2 { margin-top: 0; }
+.dialog-card button {
+    min-height: 44px; padding: 10px 16px; border: 0; border-radius: 6px;
+    background: #175bb5; color: white; font: inherit; cursor: pointer;
+}

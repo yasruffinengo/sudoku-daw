@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sudoku Master</title>
+    <title>Sudoku DAW</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
     <main>
         <section id="login-screen" aria-labelledby="login-title">
-            <h1 id="login-title">Sudoku Master</h1>
-            <p>Ingresa tu nombre de jugador para comenzar.</p>
+            <h1 id="login-title">Sudoku DAW</h1>
+            <p>Ingresá tu nombre para empezar a jugar.</p>
             <label for="login-name">Nombre de jugador</label>
             <input type="text" id="login-name" name="login-name" autocomplete="off" minlength="3" required>
             <button type="button" id="btn-login">Continuar</button>
@@ -30,10 +30,11 @@
             <div id="game-info">
                 <p>Jugador: <span id="game-player-name"></span></p>
                 <p>Dificultad: <span id="game-difficulty-label"></span></p>
+                <p>Tiempo: <span id="timer-display">00:00</span></p>
+                <p>Vidas: <span id="lives-display">5</span></p>
+                <p>Puntos: <span id="score-display">0</span></p>
             </div>
-
             <div id="sudoku-board" aria-label="Tablero de Sudoku"></div>
-
             <div id="keyboard-panel" aria-label="Números para jugar">
                 <button type="button" class="key-num" data-num="1">1</button>
                 <button type="button" class="key-num" data-num="2">2</button>
@@ -48,6 +49,19 @@
             </div>
         </section>
     </main>
+
+    <div id="result-dialog" class="dialog-backdrop" hidden>
+        <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="result-title">
+            <h2 id="result-title"></h2>
+            <p id="result-message"></p>
+            <button type="button" id="result-close">Volver al menú</button>
+        </div>
+    </div>
+
+    <script src="js/generator.js" defer></script>
+    <script src="js/state.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/game.js" defer></script>
     <script src="js/main.js" defer></script>
 </body>
 </html>
