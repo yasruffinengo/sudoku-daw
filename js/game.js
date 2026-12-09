@@ -153,5 +153,6 @@ function exitGame() {
 function finishGame(won) {
     game.active = false;
     stopTimer();
+    if (won) saveScore();
     showResult(won);
 }

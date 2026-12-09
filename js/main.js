@@ -3,8 +3,8 @@
 const nameInput = document.getElementById("login-name");
 document.getElementById("btn-login").addEventListener("click", () => {
     const name = nameInput.value.trim();
-    if (name.length < 3) {
-        nameInput.setCustomValidity("Ingresá al menos 3 caracteres.");
+    if (!/^[A-Za-z0-9]{3,}$/.test(name)) {
+        nameInput.setCustomValidity("Ingresá al menos 3 letras o números, sin espacios.");
         nameInput.reportValidity();
         return;
     }
@@ -46,6 +46,39 @@ document.getElementById("btn-confirm-ok").addEventListener("click", () => {
 });
 document.getElementById("result-close").addEventListener("click", exitGame);
 
+const CONTACT_EMAIL = ""; // Se puede configurar sin exponer el correo del proyecto de referencia.
+function openInfo(id) {
+    document.getElementById(id).hidden = false;
+}
+for (const button of document.querySelectorAll(".btn-close-info")) {
+    button.addEventListener("click", () => button.closest(".dialog-backdrop").hidden = true);
+}
+document.getElementById("btn-rules").addEventListener("click", () => openInfo("rules-dialog"));
+document.getElementById("btn-ranking").addEventListener("click", () => {
+    renderRanking();
+    openInfo("ranking-dialog");
+});
+document.getElementById("btn-contact").addEventListener("click", () => {
+    document.getElementById("contact-name").value = game.playerName;
+    document.getElementById("contact-email").value ||= CONTACT_EMAIL;
+    openInfo("contact-dialog");
+});
+document.getElementById("btn-edit-name").addEventListener("click", () => {
+    nameInput.value = "";
+    showScreen("login-screen");
+    nameInput.focus();
+});
+document.getElementById("contact-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const name = document.getElementById("contact-name").value.trim();
+    const email = document.getElementById("contact-email").value.trim();
+    const message = document.getElementById("contact-message").value.trim();
+    if (!name || !/^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(email) || message.length < 6) return;
+    const subject = encodeURIComponent("Contacto Sudoku DAW de " + name);
+    const body = encodeURIComponent(message);
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    document.getElementById("contact-dialog").hidden = true;
+});
 document.addEventListener("keydown", event => {
     if (document.getElementById("game-screen").hidden || !game.active || game.paused) return;
     if (event.ctrlKey && event.key.toLowerCase() === "z") {
