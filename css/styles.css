@@ -249,3 +249,4 @@ body.paused #sudoku-board { filter: blur(12px); pointer-events: none; }
 #contact-form textarea { min-height: 100px; resize: vertical; }
 #contact-form button { margin-top: 6px; }
 @media (max-width: 480px) { .dialog-card { padding: 20px; } }
+#btn-cancel-name { min-height: 44px; padding: 10px 16px; border: 1px solid #8192a8; border-radius: 6px; background: #fff; color: #183153; font: inherit; cursor: pointer; }

@@ -9,6 +9,7 @@ document.getElementById("btn-login").addEventListener("click", () => {
         return;
     }
     game.playerName = name;
+    document.getElementById("btn-cancel-name").hidden = true;
     document.getElementById("menu-greeting").textContent = `Bienvenido, ${name}`;
     showScreen("main-menu-screen");
 });
@@ -65,8 +66,16 @@ document.getElementById("btn-contact").addEventListener("click", () => {
 });
 document.getElementById("btn-edit-name").addEventListener("click", () => {
     nameInput.value = "";
+    nameInput.setCustomValidity("");
+    document.getElementById("btn-cancel-name").hidden = false;
     showScreen("login-screen");
     nameInput.focus();
+});
+document.getElementById("btn-cancel-name").addEventListener("click", () => {
+    nameInput.value = "";
+    nameInput.setCustomValidity("");
+    document.getElementById("btn-cancel-name").hidden = true;
+    showScreen("main-menu-screen");
 });
 document.getElementById("contact-form").addEventListener("submit", event => {
     event.preventDefault();
