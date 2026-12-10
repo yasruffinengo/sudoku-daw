@@ -293,3 +293,74 @@ body:has(#game-screen:not([hidden])) {
         padding: 12px;
     }
 }
+
+/* Menú principal: tarjeta angosta y acciones en una sola columna. */
+body:has(#main-menu-screen:not([hidden])) {
+    background: #fff1f5;
+}
+
+#main-menu-screen {
+    width: min(100%, 420px);
+    padding: 24px;
+    background: #fffaf8;
+    border: 1px solid #f2e3e8;
+    border-radius: 18px;
+    box-shadow: 0 10px 26px #763e581c;
+    color: #493445;
+}
+
+#main-menu-screen h2 {
+    margin: 0 0 6px;
+    font-size: 1.6rem;
+}
+
+#menu-greeting {
+    margin: 0 0 16px;
+    overflow-wrap: anywhere;
+}
+
+#main-menu-screen h3 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+}
+
+#main-menu-screen .difficulty-actions,
+#main-menu-screen .menu-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#main-menu-screen .menu-actions {
+    margin-top: 18px;
+}
+
+#main-menu-screen button {
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+#main-menu-screen #btn-play-easy { background: #167348; color: #fff; }
+#main-menu-screen #btn-play-medium { background: #f4c848; color: #3b2b12; }
+#main-menu-screen #btn-play-hard { background: #bf3f50; color: #fff; }
+#main-menu-screen #btn-rules,
+#main-menu-screen #btn-ranking,
+#main-menu-screen #btn-contact { background: #f5d9e4; color: #4b2b3d; }
+#main-menu-screen #btn-edit-name { background: #dddbe0; color: #373441; }
+
+#main-menu-screen button:hover {
+    filter: brightness(.95);
+}
+
+#main-menu-screen button:focus-visible {
+    outline: 3px solid #753955;
+    outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+    #main-menu-screen { padding: 22px; }
+}
