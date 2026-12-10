@@ -12,7 +12,8 @@ function updateStatus() {
     document.getElementById("timer-display").textContent =
         String(Math.floor(game.elapsed / 60)).padStart(2, "0") + ":" +
         String(game.elapsed % 60).padStart(2, "0");
-    document.getElementById("lives-display").textContent = String(game.lives);
+    document.getElementById("lives-hearts").textContent = "♥".repeat(game.lives);
+    document.getElementById("lives-display").textContent = `${game.lives} ${game.lives === 1 ? "vida" : "vidas"}`;
     document.getElementById("score-display").textContent =
         String(LEVELS[game.level].baseScore + game.penalty + game.elapsed);
     document.getElementById("btn-notes").setAttribute("aria-pressed", String(game.notesMode));

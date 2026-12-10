@@ -34,16 +34,20 @@
             </div>
         </section>
 
-        <section id="game-screen" aria-labelledby="game-title" hidden>
-            <h2 id="game-title">Partida de Sudoku</h2>
-            <div id="game-info">
-                <p>Jugador: <span id="game-player-name"></span></p>
-                <p>Dificultad: <span id="game-difficulty-label"></span></p>
-                <p>Tiempo: <span id="timer-display">00:00</span></p>
-                <p>Vidas: <span id="lives-display">5</span></p>
-                <p>Puntos: <span id="score-display">0</span></p>
-            </div>
-            <div id="game-actions"><button type="button" id="btn-pause">Pausar</button><button type="button" id="btn-restart">Reiniciar</button><button type="button" id="btn-abandon">Abandonar</button></div>
+        <section id="game-screen" aria-label="Partida de Sudoku" hidden>
+            <header id="game-header">
+                <div class="game-actions-left">
+                    <button type="button" id="btn-abandon">Abandonar</button>
+                    <button type="button" id="btn-restart">Reiniciar</button>
+                </div>
+                <div id="game-info">
+                    <p class="game-identity"><span id="game-player-name"></span> (<span id="game-difficulty-label"></span>)</p>
+                    <p class="game-timer">Tiempo: <span id="timer-display">00:00</span></p>
+                    <p class="game-lives"><span id="lives-hearts" aria-hidden="true">♥♥♥♥♥</span><span id="lives-display" class="visually-hidden" aria-live="polite">5 vidas</span></p>
+                    <p class="game-score">Puntos: <span id="score-display">0</span></p>
+                </div>
+                <div class="game-actions-right"><button type="button" id="btn-pause">Pausar</button></div>
+            </header>
             <div id="sudoku-board" aria-label="Tablero de Sudoku"></div>
             <div id="keyboard-panel" aria-label="Números para jugar">
                 <button type="button" class="key-num" data-num="1">1</button>
