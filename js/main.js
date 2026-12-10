@@ -44,7 +44,7 @@ document.getElementById("btn-confirm-ok").addEventListener("click", () => {
 });
 document.getElementById("result-close").addEventListener("click", exitGame);
 
-const CONTACT_EMAIL = ""; // Se puede configurar sin exponer el correo del proyecto de referencia.
+const CONTACT_EMAIL = "yasmin.ruffinengo@alumnos.uai.edu.ar";
 function openInfo(id) {
     document.getElementById(id).hidden = false;
 }
@@ -58,7 +58,7 @@ document.getElementById("btn-ranking").addEventListener("click", () => {
 });
 document.getElementById("btn-contact").addEventListener("click", () => {
     document.getElementById("contact-name").value = game.playerName;
-    document.getElementById("contact-email").value ||= CONTACT_EMAIL;
+    document.getElementById("contact-email").value = CONTACT_EMAIL;
     openInfo("contact-dialog");
 });
 document.getElementById("btn-edit-name").addEventListener("click", () => {
