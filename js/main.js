@@ -30,9 +30,6 @@ for (const button of document.querySelectorAll(".key-num")) {
         }
     });
 }
-document.getElementById("key-eraser").addEventListener("click", () => {
-    if (game.selected && game.active) setEntry(...game.selected, 0);
-});
 document.getElementById("btn-notes").addEventListener("click", toggleNotes);
 document.getElementById("btn-undo").addEventListener("click", undoAction);
 document.getElementById("btn-pause").addEventListener("click", pauseGame);
@@ -97,13 +94,12 @@ document.addEventListener("keydown", event => {
                !event.target.matches("button")) {
         event.preventDefault();
         toggleNotes();
-    } else if (game.selected && !event.target.matches(".sudoku-cell")) {
-        if (/^[1-9]$/.test(event.key)) {
-            event.preventDefault();
-            setEntry(...game.selected, Number(event.key));
-        } else if (event.key === "Backspace" || event.key === "Delete") {
-            event.preventDefault();
-            setEntry(...game.selected, 0);
-        }
+    } else if (game.selected && (event.key === "Backspace" || event.key === "Delete")) {
+        event.preventDefault();
+        setEntry(...game.selected, 0);
+    } else if (game.selected && !event.target.matches(".sudoku-cell") &&
+               /^[1-9]$/.test(event.key)) {
+        event.preventDefault();
+        setEntry(...game.selected, Number(event.key));
     }
 });
